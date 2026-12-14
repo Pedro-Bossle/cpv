@@ -12,6 +12,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"CPM · Centro de Patologia Médica","foundingDate":"1986","telephone":"+55 54 3223-2959","email":"atendimento@labcpm.com","url":"https://labcpm.com/","address":{"@type":"PostalAddress","streetAddress":"Rua Pinheiro Machado, 1466 - Centro","postalCode":"95020-170","addressLocality":"Caxias do Sul","addressRegion":"RS","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"18:30"}],"sameAs":["https://www.instagram.com/labcpm/","https://www.facebook.com/labcpm/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"O que faz um médico patologista?","acceptedAnswer":{"@type":"Answer","text":"É o médico responsável por conduzir o diagnóstico dos exames de biópsia ou citologia, garantindo que cheguem com o diagnóstico correto até o médico assistente."}},
+{"@type":"Question","name":"Cuidados antes da colposcopia","acceptedAnswer":{"@type":"Answer","text":"Não estar menstruada no dia do exame; não usar cremes vaginais nem manter relações sexuais por pelo menos 24 horas antes. O ideal é não realizar ultrassom transvaginal no mesmo dia."}},
+{"@type":"Question","name":"Cuidados antes da coleta do Papanicolau ou PCR","acceptedAnswer":{"@type":"Answer","text":"Não estar menstruada no dia do exame; não usar cremes vaginais nem manter relações sexuais por pelo menos 24 horas antes. O ideal é não realizar ultrassom transvaginal no mesmo dia."}},
+{"@type":"Question","name":"Cuidados antes da vulvoscopia","acceptedAnswer":{"@type":"Answer","text":"Não utilizar gilete ou cera para depilação até 5 dias antes do exame. O excesso de pelos pode ser aparado com tesoura."}},
+{"@type":"Question","name":"Cuidados antes da peniscopia","acceptedAnswer":{"@type":"Answer","text":"Não utilizar cremes ou pomadas 24 horas antes do exame. Se o exame de PCR estiver no pedido médico, ficar 8 horas sem lavar o pênis para facilitar a coleta."}}]}</script>
 <style>
 :root{--rd:#D12128;--rd-2:#A9161C;--rd-3:#7E0F14;--rose:#FBECEC;--pt:#122D32;--pt-2:#1B3D43;--pt-3:#28545B;--paper:#F7F5F2;--ink:#162327;--muted:#55666A;--line:rgba(18,45,50,.13);--cv:#2D9ED7;--ok:#25D366;
 --d:"Archivo",system-ui,sans-serif;--s:"Archivo",system-ui,sans-serif;--i:"Source Serif 4",Georgia,serif;--m:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.1,1);--soft:cubic-bezier(.22,.8,.24,1);--pad:clamp(70px,10vw,140px);--r:18px}
@@ -207,13 +213,49 @@ dialog.bio::backdrop{background:rgba(10,26,29,.7);backdrop-filter:blur(4px)}
 @media(min-width:1000px){.mat-in{grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}}
 
 /* dúvidas */
-.faq{display:grid;gap:10px;margin-top:40px;max-width:900px}
+.faq-in{display:grid;gap:36px}
+.faq-in>*{min-width:0}
+.faq-filtro{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.faq-filtro button{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:600;font-size:.92rem;color:var(--pt);transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.faq-filtro button b{font:500 .72rem/1 var(--m);background:var(--paper);border-radius:999px;padding:4px 7px;transition:inherit}
+.faq-filtro button:hover{border-color:rgba(209,33,40,.4)}
+.faq-filtro button[aria-pressed=true]{background:var(--pt);border-color:var(--pt);color:#fff}
+.faq-filtro button[aria-pressed=true] b{background:rgba(255,255,255,.14);color:#fff}
+.faq-ajuda{margin-top:26px;background:var(--pt);color:#fff;border-radius:var(--r);padding:22px;display:grid;gap:4px}
+.faq-ajuda b{font:800 1.5rem/1.05 var(--d);font-stretch:75%;text-transform:uppercase}
+.faq-ajuda span{color:#b8cdd0;font-size:.94rem}
+.faq-ajuda div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.faq-ajuda .btn{min-height:46px;padding:0 18px;font-size:.95rem;flex:1 1 auto}
+.faq-ajuda .btn svg{width:18px;height:18px}
+.faq-ajuda .btn-ln{color:#fff;border-color:rgba(255,255,255,.4)}
+.faq{display:grid;gap:10px;align-content:start}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.faq summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:20px 22px;font:700 clamp(1.05rem,2vw,1.2rem)/1.3 var(--s);color:var(--pt)}
+.faq details[hidden]{display:none}
+.faq details[open]{border-color:rgba(209,33,40,.4);box-shadow:0 22px 40px -32px rgba(18,45,50,.55)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:18px 18px 18px 20px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--rose);color:var(--rd);display:grid;place-items:center;font-style:normal;font-size:1.3rem;transition:transform .3s var(--ease)}
-.faq details[open] summary i{transform:rotate(45deg);background:var(--rd);color:#fff}
-.faq details p{padding:0 22px 22px;color:var(--muted);max-width:70ch}
+.faq summary .n{font:500 .78rem/1 var(--m);color:var(--rd);width:30px}
+.faq summary .q{font:700 clamp(1.02rem,1.9vw,1.16rem)/1.3 var(--s);color:var(--pt)}
+.faq summary .q small{display:block;font:500 .68rem/1 var(--m);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+.faq summary i{position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:var(--rose);transition:background-color .35s ease,transform .45s var(--soft)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--rd);border-radius:2px;transition:transform .45s var(--soft),background-color .35s ease}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i{background:var(--rd);transform:rotate(180deg)}
+.faq details[open] summary i::before,.faq details[open] summary i::after{background:#fff}
+.faq details[open] summary i::after{transform:rotate(0deg)}
+.faq summary:focus-visible{outline:3px solid var(--rd);outline-offset:-3px;border-radius:var(--r)}
+.faq .r{overflow:hidden}
+.faq .r-in{padding:0 22px 22px 64px;color:var(--muted)}
+.faq .r-in p+p{margin-top:10px}
+.faq-link{display:inline-flex;margin-top:14px;font-weight:700;color:var(--rd);text-decoration:none;border-bottom:1px solid rgba(209,33,40,.35)}
+.faq-ck{list-style:none;display:grid;gap:8px}
+.faq-ck li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;background:var(--paper);border-radius:12px;padding:11px 14px;color:var(--ink);font-size:.98rem;line-height:1.45}
+.faq-ck li::before{content:"";width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 .8rem/22px var(--s);text-align:center;color:#fff}
+.faq-ck .nao::before{content:"✕";background:var(--rd)}
+.faq-ck .ok::before{content:"✓";background:#1f8a54}
+.faq-ck .dica::before{content:"i";background:var(--pt-3);font-family:var(--i);font-style:italic}
+@media(max-width:560px){.faq-filtro{gap:6px}.faq-filtro button{padding:8px 11px;font-size:.86rem;gap:6px}.faq summary{grid-template-columns:1fr auto;padding:16px}.faq summary .n{display:none}.faq .r-in{padding:0 16px 18px}}
+@media(min-width:1000px){.faq-in{grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}.faq-lado{position:sticky;top:110px}}
 
 /* cpv */
 .cpv{background:linear-gradient(120deg,#e6f4fb,#fff 70%);border-block:1px solid rgba(45,158,215,.25)}
@@ -460,15 +502,48 @@ dialog.bio::backdrop{background:rgba(10,26,29,.7);backdrop-filter:blur(4px)}
 </section>
 
 <section class="sec" id="duvidas">
-  <div class="wrap">
-    <span class="lbl rv">Dúvidas</span>
-    <h2 class="h rv">Antes <em>do exame.</em></h2>
-    <div class="faq">
-      <details class="rv"><summary>O que faz um médico patologista?<i>+</i></summary><p>É o médico responsável por conduzir o diagnóstico dos exames de biópsia ou citologia, garantindo que cheguem com o diagnóstico correto até o médico assistente. Enquanto o paciente aguarda o resultado, há uma equipe dedicada nos bastidores: o laboratório de patologia. O patologista observa, estuda e pesquisa o material recebido, sempre com a preocupação de atender o paciente da melhor forma possível.</p></details>
-      <details class="rv"><summary>Cuidados antes da colposcopia<i>+</i></summary><p>Não estar menstruada no dia do exame; não usar cremes vaginais nem manter relações sexuais por pelo menos 24 horas antes. O ideal também é não realizar ultrassom transvaginal no mesmo dia da colposcopia.</p></details>
-      <details class="rv"><summary>Cuidados antes da coleta do Papanicolau ou PCR<i>+</i></summary><p>Não estar menstruada no dia do exame; não usar cremes vaginais nem manter relações sexuais por pelo menos 24 horas antes. O ideal também é não realizar ultrassom transvaginal no mesmo dia do exame.</p></details>
-      <details class="rv"><summary>Cuidados antes da vulvoscopia<i>+</i></summary><p>Não utilizar gilete ou cera para depilação até 5 dias antes do exame. O excesso de pelos pode ser aparado com tesoura.</p></details>
-      <details class="rv"><summary>Cuidados antes da peniscopia<i>+</i></summary><p>Não utilizar cremes ou pomadas 24 horas antes do exame. Se o exame de PCR estiver no pedido médico, é importante ficar 8 horas sem lavar o pênis para facilitar a coleta.</p></details>
+  <div class="wrap faq-in">
+    <aside class="faq-lado">
+      <span class="lbl rv">Dúvidas</span>
+      <h2 class="h rv">Antes <em>do exame.</em></h2>
+      <p class="lede rv">O preparo certo evita remarcar a coleta. Confira os cuidados para cada exame e, se a dúvida continuar, fale com o atendimento.</p>
+      <div class="faq-filtro rv" role="toolbar" aria-label="Filtrar dúvidas">
+        <button type="button" data-f="todas" aria-pressed="true">Todas <b>5</b></button>
+        <button type="button" data-f="preparo" aria-pressed="false">Preparo <b>4</b></button>
+        <button type="button" data-f="patologia" aria-pressed="false">Patologia <b>1</b></button>
+      </div>
+      <div class="faq-ajuda rv">
+        <b>Ficou alguma dúvida?</b>
+        <span>Segunda a sexta, das 07:00 às 18:30.</span>
+        <div>
+          <a class="btn btn-rd" href="https://wa.me/5554991376019?text=Ol%C3%A1%2C%20CPM!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20preparo%20do%20exame." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Perguntar no WhatsApp</a>
+          <a class="btn btn-ln" href="tel:+555432232959">(54) 3223-2959</a>
+        </div>
+      </div>
+    </aside>
+    <div class="faq" id="faq">
+      <details class="rv" data-c="patologia" id="faq-patologista"><summary><span class="n">01</span><span class="q"><small>Patologia</small>O que faz um médico patologista?</span><i aria-hidden="true"></i></summary>
+        <div class="r"><div class="r-in"><p>É o médico responsável por conduzir o diagnóstico dos exames de biópsia ou citologia, garantindo que cheguem com o diagnóstico correto até o médico assistente.</p><p>Enquanto o paciente aguarda o resultado, há uma equipe dedicada nos bastidores: o laboratório de patologia. O patologista observa, estuda e pesquisa o material recebido, sempre com a preocupação de atender o paciente da melhor forma possível.</p><a class="faq-link" href="#equipe">Conheça a equipe médica do CPM</a></div></div></details>
+      <details class="rv" data-c="preparo" id="faq-colposcopia"><summary><span class="n">02</span><span class="q"><small>Preparo · 24 h antes</small>Cuidados antes da colposcopia</span><i aria-hidden="true"></i></summary>
+        <div class="r"><div class="r-in"><ul class="faq-ck">
+          <li class="nao">Não estar menstruada no dia do exame</li>
+          <li class="nao">Não usar cremes vaginais por pelo menos 24 horas antes</li>
+          <li class="nao">Não manter relações sexuais por pelo menos 24 horas antes</li>
+          <li class="dica">O ideal é não realizar ultrassom transvaginal no mesmo dia</li></ul></div></div></details>
+      <details class="rv" data-c="preparo" id="faq-papanicolau"><summary><span class="n">03</span><span class="q"><small>Preparo · 24 h antes</small>Cuidados antes da coleta do Papanicolau ou PCR</span><i aria-hidden="true"></i></summary>
+        <div class="r"><div class="r-in"><ul class="faq-ck">
+          <li class="nao">Não estar menstruada no dia do exame</li>
+          <li class="nao">Não usar cremes vaginais por pelo menos 24 horas antes</li>
+          <li class="nao">Não manter relações sexuais por pelo menos 24 horas antes</li>
+          <li class="dica">O ideal é não realizar ultrassom transvaginal no mesmo dia</li></ul></div></div></details>
+      <details class="rv" data-c="preparo" id="faq-vulvoscopia"><summary><span class="n">04</span><span class="q"><small>Preparo · 5 dias antes</small>Cuidados antes da vulvoscopia</span><i aria-hidden="true"></i></summary>
+        <div class="r"><div class="r-in"><ul class="faq-ck">
+          <li class="nao">Não usar gilete ou cera para depilação até 5 dias antes do exame</li>
+          <li class="ok">O excesso de pelos pode ser aparado com tesoura</li></ul></div></div></details>
+      <details class="rv" data-c="preparo" id="faq-peniscopia"><summary><span class="n">05</span><span class="q"><small>Preparo · 24 h antes</small>Cuidados antes da peniscopia</span><i aria-hidden="true"></i></summary>
+        <div class="r"><div class="r-in"><ul class="faq-ck">
+          <li class="nao">Não usar cremes ou pomadas 24 horas antes do exame</li>
+          <li class="dica">Se o exame de PCR estiver no pedido médico, fique 8 horas sem lavar o pênis para facilitar a coleta</li></ul></div></div></details>
     </div>
   </div>
 </section>
@@ -643,6 +718,38 @@ dialog.bio::backdrop{background:rgba(10,26,29,.7);backdrop-filter:blur(4px)}
   const ab = H[dia] && min >= H[dia][0] && min < H[dia][1];
   $('#agora').classList.toggle('ab', !!ab);
   $('#agora span').textContent = ab ? `Aberto agora · fecha às 18:30` : `Fechado agora · ${DIAS[dia]}`;
+
+  /* dúvidas: abre e fecha com animação, um por vez, e filtro */
+  const faq = $('#faq'), suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const anima = (d, abrir) => {
+    const r = d.querySelector('.r');
+    if (!suave) { d.open = abrir; return; }
+    if (abrir) d.open = true;
+    const h = r.scrollHeight;
+    const a = r.animate(abrir ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }] : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: abrir ? 420 : 320, easing: 'cubic-bezier(.22,.8,.24,1)' });
+    d.dataset.anim = '1';
+    a.onfinish = () => { if (!abrir) d.open = false; delete d.dataset.anim; };
+  };
+  faq.addEventListener('click', (e) => {
+    const s = e.target.closest('summary'); if (!s) return;
+    e.preventDefault(); const d = s.parentElement; if (d.dataset.anim) return;
+    const abrir = !d.open;
+    if (abrir) faq.querySelectorAll('details[open]').forEach((o) => o !== d && anima(o, false));
+    anima(d, abrir);
+    if (abrir) history.replaceState(null, '', '#' + d.id);
+  });
+  document.querySelector('.faq-filtro').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('.faq-filtro button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    faq.querySelectorAll('details').forEach((d) => {
+      const ver = b.dataset.f === 'todas' || d.dataset.c === b.dataset.f;
+      if (!ver) d.open = false;
+      d.hidden = !ver;
+      if (ver && suave) d.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+    });
+  });
+  const alvo = location.hash && document.querySelector(location.hash + '[data-c]');
+  if (alvo) alvo.open = true;
 
   observar();
 })();
