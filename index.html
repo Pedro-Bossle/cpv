@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"CPM · Centro de Patologia Médica","foundingDate":"1986","telephone":"+55 54 3223-2959","email":"atendimento@labcpm.com","url":"https://labcpm.com/","address":{"@type":"PostalAddress","streetAddress":"Rua Pinheiro Machado, 1466 - Centro","postalCode":"95020-170","addressLocality":"Caxias do Sul","addressRegion":"RS","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"18:30"}],"sameAs":["https://www.instagram.com/labcpm/","https://www.facebook.com/labcpm/"]}</script>
 <style>
 :root{--rd:#D12128;--rd-2:#A9161C;--rd-3:#7E0F14;--rose:#FBECEC;--pt:#122D32;--pt-2:#1B3D43;--pt-3:#28545B;--paper:#F7F5F2;--ink:#162327;--muted:#55666A;--line:rgba(18,45,50,.13);--cv:#2D9ED7;--ok:#25D366;
---d:"Archivo",system-ui,sans-serif;--s:"Archivo",system-ui,sans-serif;--i:"Source Serif 4",Georgia,serif;--m:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.1,1);--pad:clamp(70px,10vw,140px);--r:18px}
+--d:"Archivo",system-ui,sans-serif;--s:"Archivo",system-ui,sans-serif;--i:"Source Serif 4",Georgia,serif;--m:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.1,1);--soft:cubic-bezier(.22,.8,.24,1);--pad:clamp(70px,10vw,140px);--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--s);font-stretch:100%;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;overflow-x:hidden}
@@ -128,7 +128,7 @@ h2.h em{font:italic 600 .86em/1 var(--i);text-transform:none;color:var(--rd);let
 .sv-painel h3{font:800 clamp(2rem,4.4vw,3.2rem)/.95 var(--d);font-stretch:72%;text-transform:uppercase;color:var(--pt)}
 .sv-painel p.d{color:var(--muted);margin-top:10px;max-width:58ch}
 .sv-lista{list-style:none;margin-top:24px;display:grid;gap:8px}
-.sv-lista li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600;color:var(--pt);animation:sobe .45s var(--ease) both;animation-delay:calc(var(--n)*40ms)}
+.sv-lista li{transition:border-color .45s ease,box-shadow .45s var(--soft),background-color .45s ease;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600;color:var(--pt);animation:sobe .45s var(--ease) both;animation-delay:calc(var(--n)*40ms)}
 .sv-lista li::before{content:"";flex:none;margin-top:8px;width:8px;height:8px;background:var(--rd);border-radius:2px;transform:rotate(45deg)}
 .sv-lista li small{display:block;font:500 .78rem/1.45 var(--m);color:var(--muted);margin-top:4px}
 @keyframes sobe{from{opacity:0;transform:translateY(8px)}}
@@ -155,7 +155,7 @@ h2.h em{font:italic 600 .86em/1 var(--i);text-transform:none;color:var(--rd);let
 .eq h2.h{color:#fff}.eq h2.h em{color:#ff8085}.eq .lede{color:#b8cdd0}.eq .lbl{color:#ff9a9e}
 .eq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:44px}
 .med{position:relative;border:0;background:var(--pt-2);border-radius:var(--r);overflow:hidden;text-align:left;color:#fff;padding:0;aspect-ratio:3/4}
-.med img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),filter .4s}
+.med img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--soft),filter .5s ease}
 .med:hover img{transform:scale(1.05)}
 .med div{position:absolute;inset:auto 0 0;padding:44px 14px 14px;background:linear-gradient(0deg,rgba(18,45,50,.96),rgba(18,45,50,0))}
 .med b{display:block;font:800 clamp(1.05rem,2.4vw,1.4rem)/1.05 var(--d);font-stretch:78%;text-transform:uppercase}
@@ -163,7 +163,7 @@ h2.h em{font:italic 600 .86em/1 var(--i);text-transform:none;color:var(--rd);let
 .med i{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--pt);display:grid;place-items:center;font:700 1.2rem/1 var(--s);font-style:normal;transition:.25s}
 .med:hover i{background:var(--rd);color:#fff;transform:rotate(90deg)}
 @media(min-width:760px){.eq-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
-dialog.bio{border:0;border-radius:24px;padding:0;width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:#fff;color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+dialog.bio{margin:auto;border:0;border-radius:24px;padding:0;width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:#fff;color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
 dialog.bio::backdrop{background:rgba(10,26,29,.7);backdrop-filter:blur(4px)}
 .bio-in{display:grid}
 .bio-in img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%}
@@ -218,7 +218,7 @@ dialog.bio::backdrop{background:rgba(10,26,29,.7);backdrop-filter:blur(4px)}
 /* cpv */
 .cpv{background:linear-gradient(120deg,#e6f4fb,#fff 70%);border-block:1px solid rgba(45,158,215,.25)}
 .cpv-in{display:grid;gap:28px;align-items:center}
-.cpv img{width:150px;border-radius:24px;background:#fff;padding:12px;box-shadow:0 20px 40px -24px rgba(0,41,47,.5)}
+.cpv img{width:170px;height:auto;filter:drop-shadow(0 12px 20px rgba(0,41,47,.15))}
 .cpv h2{font:800 clamp(2rem,5vw,3.4rem)/.95 var(--d);font-stretch:72%;text-transform:uppercase;color:#00292F}
 .cpv h2 em{font:italic 600 .9em/1 var(--i);text-transform:none;color:var(--cv)}
 .cpv p{color:#3f5f68;margin-top:12px;max-width:56ch}
@@ -253,7 +253,7 @@ dialog.bio::backdrop{background:rgba(10,26,29,.7);backdrop-filter:blur(4px)}
 .ft{background:var(--pt);color:#a9bfc2;padding:50px 0 calc(110px + env(safe-area-inset-bottom))}
 .ft-in{display:grid;gap:24px}
 .ft .lg{display:flex;gap:12px;align-items:center}
-.ft .lg img{width:64px;border-radius:14px;background:#fff;padding:4px}
+.ft .lg{gap:18px}.ft .lg img{width:72px;height:auto}
 .ft p{font-size:.92rem}
 .ft a{color:#e3eeef}
 .credit{font:500 .78rem/1.4 var(--m);color:#7f9a9e;border-top:1px solid rgba(255,255,255,.08);padding-top:18px;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
@@ -266,6 +266,22 @@ dialog.bio::backdrop{background:rgba(10,26,29,.7);backdrop-filter:blur(4px)}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--dl,0s)}
 .js .rv.vis{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+/* hover suave nos cards */
+.js .qa,.js .med,.js .card,.js .conv-l,.qa,.med,.card,.conv-l figure,.faq details,.it,.sv-tabs button{transition:opacity .8s var(--ease),transform .55s var(--soft),box-shadow .55s var(--soft),border-color .45s ease,background-color .45s ease,color .3s ease}
+.js .rv.vis{transition-delay:0s}
+.med i{transition:transform .5s var(--soft),background-color .35s ease,color .35s ease}
+@media(hover:hover){
+.qa:hover,.js .qa.vis:hover{transform:translateY(-6px);box-shadow:0 30px 50px -34px rgba(18,45,50,.55);border-color:rgba(209,33,40,.35)}
+.qa--dk:hover,.js .qa--dk.vis:hover{box-shadow:0 34px 60px -30px rgba(18,45,50,.8)}
+.med:hover,.js .med.vis:hover{transform:translateY(-6px);box-shadow:0 30px 50px -26px rgba(0,0,0,.6)}
+.med:hover img{transform:scale(1.06)}
+.card:hover,.js .card.vis:hover{transform:translateY(-5px);box-shadow:0 26px 46px -32px rgba(18,45,50,.5);border-color:rgba(209,33,40,.3)}
+.conv-l figure:hover{transform:translateY(-5px);box-shadow:0 22px 40px -28px rgba(18,45,50,.5);border-color:rgba(209,33,40,.3)}
+.faq details:hover{border-color:rgba(209,33,40,.35);box-shadow:0 18px 34px -28px rgba(18,45,50,.5)}
+.sv-lista li:hover{border-color:rgba(209,33,40,.35);box-shadow:0 14px 28px -22px rgba(18,45,50,.45)}
+.sv-tabs button:not([aria-selected=true]):hover{border-color:rgba(209,33,40,.4);background:#fff}
+.it:not(.on):hover{border-color:rgba(18,45,50,.3)}
+}
 </style>
 </head>
 <body>
@@ -508,7 +524,7 @@ dialog.bio::backdrop{background:rgba(10,26,29,.7);backdrop-filter:blur(4px)}
 
 <footer class="ft">
   <div class="wrap ft-in">
-    <div class="lg"><img src="img/logo-cpm.png" alt="CPM" width="64" height="64" loading="lazy"><img src="img/logo-cpv.png" alt="CPV" width="64" height="64" loading="lazy"></div>
+    <div class="lg"><img src="img/logo-cpm-branco.png" alt="CPM" width="72" height="72" loading="lazy"><img src="img/logo-cpv-branco.png" alt="CPV" width="72" height="72" loading="lazy"></div>
     <p>CPM · Centro de Patologia Médica<br>Rua Pinheiro Machado, 1466 · Centro · Caxias do Sul/RS · CEP 95020-170<br><a href="tel:+555432232959">(54) 3223-2959</a> · <a href="https://wa.me/5554991376019" target="_blank" rel="noopener">WhatsApp (54) 99137-6019</a> · <a href="mailto:atendimento@labcpm.com">atendimento@labcpm.com</a></p>
     <p><a href="https://adoptfiles.s3.amazonaws.com/policy/2021-11-05T11%3A39%3A03.676Z_7fe6fe88-5179-413b-b3af-3302610421e5_politica_privacidade_CPM-converted.pdf" target="_blank" rel="noopener">Política de privacidade</a></p>
     <div class="credit"><span>Responsável técnica: <span class="chip">[nome e CRM a confirmar]</span></span><span>Esboço por Dev Bossle · <a href="https://devbossle.com.br" target="_blank" rel="noopener">devbossle.com.br</a></span></div>
