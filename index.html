@@ -77,6 +77,13 @@ h2.h em{font:italic 600 .86em/1 var(--i);text-transform:none;color:var(--rd);let
 @keyframes respira{to{transform:scale(1.12) translateX(-1.5%)}}
 .hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,45,50,.96) 0,rgba(18,45,50,.86) 42%,rgba(18,45,50,.35) 75%,rgba(18,45,50,.15)),linear-gradient(0deg,rgba(18,45,50,.7),transparent 40%)}
 .hero-in{position:relative;padding:clamp(70px,11vw,150px) 0 clamp(40px,6vw,70px);min-height:min(88vh,820px);display:flex;flex-direction:column;justify-content:center}
+@media(max-width:699px){
+.hero-foto{bottom:auto;height:min(72vw,330px);overflow:hidden}
+.hero-foto img{object-position:82% 55%;transform-origin:61% 55%;animation-name:respira-m}
+@keyframes respira-m{to{transform:scale(1.08)}}
+.hero-foto::after{background:linear-gradient(180deg,rgba(18,45,50,.15) 0,rgba(18,45,50,.05) 45%,rgba(18,45,50,.75) 82%,var(--pt))}
+.hero-in{padding-top:calc(min(72vw,330px) + 18px);min-height:0}
+}
 .hero .lbl{color:#ff9a9e}.hero .lbl::before{background:#ff6b71}
 .hero h1{font-family:var(--d);font-weight:800;font-stretch:68%;font-size:clamp(3.2rem,12.5vw,7.6rem);line-height:.86;letter-spacing:-.02em;text-transform:uppercase;margin-top:20px;max-width:11ch}
 .hero h1 em{display:block;font:italic 600 .62em/1.05 var(--i);text-transform:none;letter-spacing:-.02em;color:#ff8085;margin-top:.12em}
@@ -179,7 +186,17 @@ dialog.bio::backdrop{background:rgba(10,26,29,.7);backdrop-filter:blur(4px)}
 .bio-c ul{list-style:none;display:grid;gap:10px;color:var(--muted)}
 .bio-c li{display:flex;gap:12px}.bio-c li::before{content:"";flex:none;margin-top:8px;width:7px;height:7px;background:var(--rd);border-radius:2px;transform:rotate(45deg)}
 .bio-x{position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:1.4rem;line-height:1}
+.bio-x:focus:not(:focus-visible){outline:0}
 @media(min-width:700px){.bio-in{grid-template-columns:280px 1fr}.bio-in img{height:100%;aspect-ratio:auto}}
+@media(max-width:699px){
+.bio-in{grid-template-columns:92px 1fr;column-gap:16px;padding:22px 20px 24px;align-items:center}
+.bio-in img{grid-row:1/3;width:92px;height:92px;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 14%;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--rose)}
+.bio-c{display:contents}
+.bio-c span{grid-column:2;align-self:end;padding-right:44px}
+.bio-c h3{grid-column:2;align-self:start;font-size:1.7rem;margin:6px 0 0;padding-right:8px}
+.bio-c ul{grid-column:1/-1;margin-top:20px}
+.bio-x{top:10px;right:10px;width:40px;height:40px}
+}
 
 /* convênios */
 .conv{display:grid;gap:30px;align-items:center}
