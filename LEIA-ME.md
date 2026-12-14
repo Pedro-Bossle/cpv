@@ -3,7 +3,8 @@
 Esboço de site em uma página (`index.html`), na linha do Mellislab com outra cara: tema claro nos azuis da marca, fontes Barlow Condensed, Caveat e JetBrains Mono, fundo de favo de hexágonos animado e uma lente de microscópio ilustrativa. Abre direto no navegador, sem build. Não publicado.
 
 ## Dados usados (do Instagram @cpvlaboratorio e do post fixado)
-- WhatsApp (54) 99934-5992 · Telefone (54) 3223-2959 · E-mail cpv@labcpm.com (conferir a grafia do domínio)
+- WhatsApp (54) 99934-5992 · Telefone (54) 3223-2959 (o mesmo do CPM) · E-mail cpv@labcpm.com (domínio do CPM, labcpm.com)
+- Logo em alta e cores oficiais (#2D9ED7 e #00292F) tirados de labcpm.com, onde o CPV aparece como "Centro de Patologia Veterinária"
 - Rua Pinheiro Machado, 1466, Centro, Caxias do Sul/RS, CEP 95020-170
 - Laudos online: www.laudopronto.com.br (cadastro pelo atendimento)
 - Linktree linktr.ee/labcpv
